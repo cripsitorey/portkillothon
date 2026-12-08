@@ -133,7 +133,11 @@ repos() {
         local tmp; tmp=$(mktemp -d)
         curl -fsSL https://blackarch.org/strap.sh -o "$tmp/strap.sh" || { err "No se pudo bajar strap.sh"; return; }
         chmod +x "$tmp/strap.sh"
-        sudo "$tmp/strap.sh" >>"$LOG" 2>&1 || err "strap.sh fallo (revisa $LOG)"
+        # strap.sh pregunta "Perform full system upgrade? [Yn]" leyendo de /dev/tty,
+        # y como su salida va al log la pregunta no se ve y la instalacion se queda
+        # esperando. Con setsid no tiene terminal: la pregunta falla sola (= "n") y
+        # el upgrade lo hace el pacman -Syu --noconfirm de abajo.
+        sudo setsid -w "$tmp/strap.sh" </dev/null >>"$LOG" 2>&1 || err "strap.sh fallo (revisa $LOG)"
         rm -rf "$tmp"
     else log "BlackArch ya estaba"; fi
     # Orden: core > extra > multilib > chaotic-aur > blackarch
