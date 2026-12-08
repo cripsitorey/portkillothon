@@ -1,0 +1,12 @@
+[Unit]
+Description=Panel web de fondos de pantalla (http://127.0.0.1:8737)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.config/scripts/wallpaper-panel/server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

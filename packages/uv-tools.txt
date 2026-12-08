@@ -1,0 +1,5 @@
+# Herramientas Python que no estan (bien) empaquetadas; se instalan aisladas con `uv tool`
+git-dumper
+arjun
+name-that-hash
+uploadserver

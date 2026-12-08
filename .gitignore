@@ -1,0 +1,30 @@
+# ===== NUNCA subir secretos ni assets pesados (van por USB) =====
+*.zip
+*.gpg
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+*.kdbx
+.git-credentials
+.netrc
+dotfiles/home/.git-credentials
+
+# assets grandes
+wallpapers/
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# basura
+*.log
+*.bak
+*.pre-claude
+__pycache__/
+*.swp
+portkillothon-fallidos.txt
+
+# el kit de CTF se clona/compila, no se versiona
+ctf/tools/

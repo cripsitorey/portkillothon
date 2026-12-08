@@ -1,0 +1,13 @@
+# GNOME minimo como DE de respaldo (sin extensiones)
+gnome-shell
+gnome-session
+gnome-settings-daemon
+gnome-control-center
+gnome-console
+gnome-tweaks
+gnome-disk-utility
+gnome-system-monitor
+gnome-text-editor
+nautilus
+sushi
+papers

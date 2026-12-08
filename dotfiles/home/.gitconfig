@@ -1,0 +1,8 @@
+[user]
+	name = Emilio Cuenca
+	email = emilio.sebastianc@gmail.com
+	signingkey = 43E2F06F97C04D20
+[commit]
+	gpgsign = true
+[credential]
+	helper = store

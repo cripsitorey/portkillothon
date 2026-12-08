@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portkillothon · Herramientas</title>
+<style>
+  :root {
+    --bg:#1a1b26; --bg2:#24283b; --fg:#c0caf5; --mut:#7aa2f7; --dim:#565f89;
+    --acc:#9ece6a; --card:#1f2335; --bd:#2f344d;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 "JetBrainsMono Nerd Font","Segoe UI",sans-serif;
+    background:var(--bg); color:var(--fg); }
+  header { padding:3rem 1.5rem 2rem; text-align:center;
+    background:linear-gradient(180deg,var(--bg2),var(--bg)); border-bottom:1px solid var(--bd); }
+  header h1 { margin:0; font-size:2.2rem; color:#fff; }
+  header h1 span { color:var(--acc); }
+  header p { color:var(--dim); max-width:46rem; margin:.6rem auto 0; }
+  nav { position:sticky; top:0; background:rgba(26,27,38,.95); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--bd); padding:.6rem 1rem; display:flex; gap:.4rem;
+    flex-wrap:wrap; justify-content:center; z-index:9; }
+  nav a { color:var(--mut); text-decoration:none; font-size:.82rem; padding:.25rem .6rem;
+    border:1px solid var(--bd); border-radius:999px; }
+  nav a:hover { background:var(--bg2); color:#fff; }
+  main { max-width:60rem; margin:0 auto; padding:1.5rem; }
+  .cat { margin:2.5rem 0; }
+  .cat h2 { color:var(--mut); border-left:3px solid var(--acc); padding-left:.6rem; }
+  .intro { color:var(--dim); margin-top:-.4rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); gap:.8rem; }
+  .t { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.9rem 1rem; }
+  .t h3 { margin:0 0 .3rem; font-size:.95rem; color:var(--acc); }
+  .t p { margin:0; font-size:.85rem; color:var(--fg); }
+  footer { text-align:center; color:var(--dim); font-size:.8rem; padding:2rem 1rem 3rem; }
+  code { background:var(--bg2); padding:.1rem .35rem; border-radius:4px; color:var(--acc); }
+</style>
+</head>
+<body>
+<header>
+  <h1>port<span>kill</span>othon</h1>
+  <p>Entorno de CTF Attack-Defense. Referencia rápida de qué hace cada herramienta instalada.
+  El kit de equipo vive en <code>~/ctf</code>; las plantillas en <code>~/ctf/exploits</code>.</p>
+</header>
+<nav>
+  <a href="#c0">Red y análisis de tráfico</a>
+  <a href="#c1">Web</a>
+  <a href="#c2">Binarios: pwn y reversing</a>
+  <a href="#c3">Cripto y contraseñas</a>
+  <a href="#c4">Windows / Active Directory</a>
+  <a href="#c5">Forense, stego y misc</a>
+  <a href="#c6">Explotación</a>
+  <a href="#c7">Infra Attack-Defense (~/ctf)</a>
+  <a href="#c8">Desarrollo y utilidades</a>
+</nav>
+<main>
+    <section class="cat">
+      <h2>Red y análisis de tráfico</h2>
+      <p class="intro">Lo primero en A/D: ver qué entra y sale de tu vulnbox.</p>
+      <div class="grid">
+      <div class="t"><h3>nmap / rustscan / masscan</h3><p>Escaneo de puertos. rustscan es rapidísimo y pasa el resultado a nmap.</p></div>
+      <div class="t"><h3>wireshark / termshark</h3><p>Analizador de paquetes con GUI (wireshark) y en terminal (termshark).</p></div>
+      <div class="t"><h3>tcpdump / ngrep / tcpflow</h3><p>Captura por consola. tcpdump graba pcaps, ngrep busca patrones, tcpflow reconstruye streams TCP.</p></div>
+      <div class="t"><h3>mitmproxy</h3><p>Proxy interactivo HTTP/HTTPS: inspecciona y modifica peticiones al vuelo.</p></div>
+      <div class="t"><h3>socat / netcat</h3><p>Navaja suiza de sockets: reenvío de puertos, shells, pegamento entre servicios.</p></div>
+      <div class="t"><h3>bettercap / arp-scan</h3><p>Ataques y descubrimiento en LAN (MITM, hosts vivos).</p></div>
+      <div class="t"><h3>iftop / nethogs / bmon</h3><p>Qué conexiones y procesos consumen tu ancho de banda en tiempo real.</p></div>
+      <div class="t"><h3>wireguard-tools / openvpn</h3><p>Clientes VPN: casi siempre te conectas a la red del CTF por aquí.</p></div>
+      <div class="t"><h3>proxychains-ng</h3><p>Tuneliza cualquier herramienta a través de un proxy SOCKS/pivot.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Web</h2>
+      <p class="intro">Para servicios HTTP: enumerar, fuzzear y encontrar el bug.</p>
+      <div class="grid">
+      <div class="t"><h3>Burp Suite / ZAP</h3><p>Proxy de interceptación web, el estándar para auditar apps.</p></div>
+      <div class="t"><h3>ffuf / feroxbuster / gobuster / wfuzz</h3><p>Fuzzing de rutas, parámetros y vhosts a gran velocidad.</p></div>
+      <div class="t"><h3>sqlmap</h3><p>Detección y explotación automática de inyección SQL.</p></div>
+      <div class="t"><h3>nuclei</h3><p>Escáner basado en plantillas para CVEs y misconfigs conocidos.</p></div>
+      <div class="t"><h3>nikto / whatweb</h3><p>Huella rápida del servidor y vulnerabilidades típicas.</p></div>
+      <div class="t"><h3>commix</h3><p>Explotación automática de inyección de comandos.</p></div>
+      <div class="t"><h3>httpie / xh / curl</h3><p>Clientes HTTP para armar peticiones a mano.</p></div>
+      <div class="t"><h3>jwt-tool</h3><p>Analiza y ataca tokens JWT (firmas débiles, alg=none).</p></div>
+      <div class="t"><h3>seclists / rockyou</h3><p>Diccionarios de rutas, usuarios, contraseñas y payloads.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Binarios: pwn y reversing</h2>
+      <p class="intro">Para servicios compilados: encontrar el fallo de memoria y explotarlo.</p>
+      <div class="grid">
+      <div class="t"><h3>gdb + pwndbg/gef</h3><p>Depurador con plugins orientados a explotación (heap, ROP, patrones).</p></div>
+      <div class="t"><h3>python-pwntools</h3><p>La librería para escribir exploits: conexiones, cyclic, ROP, shellcode.</p></div>
+      <div class="t"><h3>ROPgadget / ropper / one_gadget</h3><p>Buscan gadgets ROP y &#x27;one-gadgets&#x27; de libc para saltar a shell.</p></div>
+      <div class="t"><h3>checksec / pwninit</h3><p>Ven las protecciones del binario (NX, PIE, canary) y preparan el reto.</p></div>
+      <div class="t"><h3>radare2 / rizin / cutter / ghidra</h3><p>Desensamblado y decompilación. Ghidra y Cutter tienen GUI.</p></div>
+      <div class="t"><h3>ltrace / strace</h3><p>Trazan llamadas a librería y syscalls de un proceso.</p></div>
+      <div class="t"><h3>patchelf / binwalk / upx</h3><p>Editan el interprete/RPATH, extraen firmware y descomprimen binarios.</p></div>
+      <div class="t"><h3>angr / z3 / capstone / unicorn / keystone</h3><p>Ejecución simbólica, SAT solver y motores de (des)ensamblado/emulación.</p></div>
+      <div class="t"><h3>qemu-user-static</h3><p>Ejecuta binarios de otras arquitecturas (ARM, MIPS) en tu x86.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Cripto y contraseñas</h2>
+      <p class="intro">Romper hashes, cifrados débiles y autenticación.</p>
+      <div class="grid">
+      <div class="t"><h3>john / hashcat</h3><p>Crackeo de hashes por CPU (john) y GPU (hashcat).</p></div>
+      <div class="t"><h3>hashid</h3><p>Identifica el tipo de un hash desconocido.</p></div>
+      <div class="t"><h3>hydra</h3><p>Fuerza bruta de login en red (ssh, ftp, http-form, etc.).</p></div>
+      <div class="t"><h3>sagemath</h3><p>Matemática simbólica: ataques a RSA, curvas elípticas, retículos.</p></div>
+      <div class="t"><h3>python-pycryptodome</h3><p>Primitivas criptográficas para scripts de ataque.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Windows / Active Directory</h2>
+      <p class="intro">Por si algún servicio o box es Windows.</p>
+      <div class="grid">
+      <div class="t"><h3>impacket</h3><p>Suite de scripts para SMB, Kerberos, secretsdump, psexec…</p></div>
+      <div class="t"><h3>netexec (nxc)</h3><p>Sucesor de CrackMapExec: barrido y post-explotación en redes Windows.</p></div>
+      <div class="t"><h3>responder</h3><p>Envenena LLMNR/NBT-NS para capturar hashes NetNTLM.</p></div>
+      <div class="t"><h3>evil-winrm</h3><p>Shell interactiva sobre WinRM.</p></div>
+      <div class="t"><h3>enum4linux-ng / smbclient</h3><p>Enumeración de recursos SMB/NetBIOS.</p></div>
+      <div class="t"><h3>bloodhound-python / kerbrute</h3><p>Recoge relaciones de AD y fuerza/enumera cuentas Kerberos.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Forense, stego y misc</h2>
+      <p class="intro">Analizar archivos, imágenes y memoria.</p>
+      <div class="grid">
+      <div class="t"><h3>binwalk / foremost / sleuthkit</h3><p>Tallado y análisis de sistemas de archivos y datos embebidos.</p></div>
+      <div class="t"><h3>exiftool</h3><p>Lee y edita metadatos de casi cualquier archivo.</p></div>
+      <div class="t"><h3>steghide / stegseek / zsteg</h3><p>Esteganografía: ocultar/extraer datos en imágenes y audio.</p></div>
+      <div class="t"><h3>volatility3</h3><p>Análisis forense de volcados de memoria RAM.</p></div>
+      <div class="t"><h3>yara</h3><p>Reglas para identificar patrones en archivos y malware.</p></div>
+      <div class="t"><h3>cyberchef</h3><p>Navaja suiza de codificaciones y cifrados, en el navegador.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Explotación</h2>
+      <p class="intro">Frameworks y bases de datos de exploits.</p>
+      <div class="grid">
+      <div class="t"><h3>metasploit</h3><p>Framework de explotación con módulos, payloads y handlers.</p></div>
+      <div class="t"><h3>exploitdb / searchsploit</h3><p>Base de datos local de exploits conocidos; búscalos offline.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Infra Attack-Defense (~/ctf)</h2>
+      <p class="intro">Lo que te monta setup-ad.sh para competir en equipo.</p>
+      <div class="grid">
+      <div class="t"><h3>tulip</h3><p>Visualiza el tráfico capturado, agrupa por servicio y te deja re-jugar y robar los exploits que te lanzan.</p></div>
+      <div class="t"><h3>S4DFarm / DestructiveFarm</h3><p>Exploit farm: corre tus exploits contra todos los equipos cada tick y envía las flags automáticamente.</p></div>
+      <div class="t"><h3>ctf_proxy</h3><p>Proxy de capa 7 delante de tus servicios para filtrar payloads maliciosos sin recompilar.</p></div>
+      <div class="t"><h3>PEASS-ng (linpeas)</h3><p>Enumeración de escalada de privilegios en Linux.</p></div>
+      <div class="t"><h3>Plantillas propias</h3><p>exploit_template.py, capture.sh, backup_services.sh y patch_notes.md en ~/ctf/exploits.</p></div>
+      </div>
+    </section>
+    <section class="cat">
+      <h2>Desarrollo y utilidades</h2>
+      <p class="intro">El resto del entorno de trabajo.</p>
+      <div class="grid">
+      <div class="t"><h3>neovim / tmux</h3><p>Editor y multiplexor de terminal: tu puesto de combate.</p></div>
+      <div class="t"><h3>fish + starship</h3><p>Shell con autocompletado y prompt informativo.</p></div>
+      <div class="t"><h3>docker / podman / distrobox</h3><p>Contenedores: para los servicios del CTF y para aislar herramientas.</p></div>
+      <div class="t"><h3>python/uv, node/npm, go, rust, jdk</h3><p>Toolchains para escribir y compilar exploits en cualquier lenguaje.</p></div>
+      <div class="t"><h3>ripgrep / fd / fzf / bat / eza / yazi</h3><p>Búsqueda y navegación de archivos ultrarrápida.</p></div>
+      <div class="t"><h3>keepassxc</h3><p>Gestor de contraseñas local.</p></div>
+      <div class="t"><h3>croc / magic-wormhole</h3><p>Transferencia de archivos cifrada entre máquinas, sin servidor.</p></div>
+      </div>
+    </section>
+</main>
+<footer>Generado para la competencia · edita y vuelve a correr <code>install.sh</code> cuando cambie algo.</footer>
+<script>
+  document.querySelectorAll(".cat").forEach((s,i)=>s.id="c"+i);
+</script>
+</body>
+</html>

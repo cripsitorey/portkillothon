@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fondos de pantalla</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2' y='4' width='20' height='16' rx='3' fill='%2381A1C1'/><path d='M5 17l4-5 3 3 3-4 4 6z' fill='%232E3440'/></svg>">
+<style>
+:root {
+  --bg: #1e1f29; --fg: #d8dee9;
+  --accent: #81a1c1; --danger: #bf616a; --ok: #a3be8c; --warn: #ebcb8b;
+  --surface: color-mix(in srgb, var(--bg) 90%, var(--fg));
+  --surface-2: color-mix(in srgb, var(--bg) 82%, var(--fg));
+  --line: color-mix(in srgb, var(--bg) 75%, var(--fg));
+  --muted: color-mix(in srgb, var(--fg) 60%, var(--bg));
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 14px/1.45 "JetBrainsMono Nerd Font Propo", "JetBrains Mono", ui-monospace, monospace;
+  min-height: 100vh;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.bar { max-width: 1600px; margin: 0 auto; padding: 14px 20px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+.brand h1 { font-size: 18px; margin: 0; letter-spacing: .02em; }
+.brand .count { color: var(--muted); font-size: 12px; }
+.search { position: relative; flex: 0 1 320px; min-width: 180px; }
+.search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search input {
+  width: 100%; padding: 8px 10px 8px 32px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--line); outline: none;
+}
+.search input:focus { border-color: var(--accent); }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: transparent; font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { background: var(--danger); color: var(--bg); border-color: transparent; font-weight: 600; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.now { max-width: 1600px; margin: 0 auto; padding: 0 20px 12px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.now img { width: 48px; height: 27px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
+.now b { color: var(--fg); font-weight: 600; }
+
+/* Filtros */
+.filters { max-width: 1600px; margin: 0 auto; padding: 16px 20px 4px; display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; font-size: 12px; color: var(--muted);
+}
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip small { opacity: .65; margin-left: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 5px 11px; font-size: 12px; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--fg); }
+
+.banner {
+  max-width: 1560px; margin: 12px auto 0; padding: 10px 14px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent);
+  background: color-mix(in srgb, var(--warn) 12%, var(--bg)); font-size: 13px;
+}
+.banner code { background: var(--surface-2); padding: 1px 6px; border-radius: 4px; }
+
+/* Grid */
+main { max-width: 1600px; margin: 0 auto; padding: 8px 20px 60px; }
+.group-title { display: flex; align-items: baseline; gap: 8px; margin: 26px 2px 10px; font-size: 13px; }
+.group-title b { font-size: 15px; }
+.group-title span { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.card:hover { border-color: var(--muted); transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+.card.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.thumb { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); cursor: zoom-in; overflow: hidden; }
+.thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb img { opacity: 0; transition: opacity .25s; }
+.thumb img.loaded, .thumb img.live { opacity: 1; }
+.badge, .tag-now {
+  position: absolute; top: 8px; font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  padding: 3px 7px; border-radius: 5px; display: inline-flex; align-items: center; gap: 4px; z-index: 2;
+}
+.badge { right: 8px; background: rgb(0 0 0 / .6); color: #fff; }
+.tag-now { left: 8px; background: var(--accent); color: var(--bg); }
+.apply {
+  position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 6px); z-index: 2;
+  opacity: 0; transition: opacity .15s, transform .15s; box-shadow: 0 4px 14px rgb(0 0 0 / .35);
+}
+.card:hover .apply, .card:focus-within .apply { opacity: 1; transform: translate(-50%, 0); }
+.meta { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; }
+.meta .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.meta .size { color: var(--muted); font-size: 11px; }
+.icon-btn { border: 0; background: transparent; padding: 6px; border-radius: 6px; color: var(--muted); display: inline-flex; }
+.icon-btn:hover { background: var(--surface-2); color: var(--fg); }
+.icon-btn.danger:hover { color: var(--danger); }
+
+.empty { text-align: center; color: var(--muted); padding: 80px 20px; }
+.empty svg { width: 42px; height: 42px; opacity: .5; }
+
+/* Diálogos */
+dialog {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg);
+  padding: 0; width: min(520px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgb(0 0 0 / .5);
+}
+dialog::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(3px); }
+.dlg-head { padding: 16px 20px 0; font-weight: 700; font-size: 15px; }
+.dlg-body { padding: 14px 20px; display: grid; gap: 12px; }
+.dlg-foot { padding: 0 20px 18px; display: flex; justify-content: flex-end; gap: 8px; }
+label.field { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+.field input, .field select {
+  padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); outline: none; color: var(--fg);
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+.radios { display: flex; gap: 8px; }
+.radios label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; color: var(--fg); font-size: 13px; }
+.radios input { accent-color: var(--accent); }
+.radios label:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.files { max-height: 220px; overflow: auto; display: grid; gap: 6px; }
+.file { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 12px; padding: 7px 10px; border-radius: 8px; background: var(--surface); }
+.file .fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file .fstat { color: var(--muted); }
+.file .prog { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.file .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+.file.done .prog i { background: var(--ok); }
+.file.fail .prog i { background: var(--danger); width: 100% !important; }
+.file.fail .fstat { color: var(--danger); }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+
+dialog.preview { width: min(1200px, calc(100vw - 32px)); background: #000; border-color: #000; }
+.preview .media { display: flex; align-items: center; justify-content: center; background: #000; max-height: 75vh; }
+.preview .media img, .preview .media video { max-width: 100%; max-height: 75vh; display: block; }
+.preview .pv-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--bg); flex-wrap: wrap; }
+.preview .pv-bar .pv-name { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preview .pv-bar .pv-name small { color: var(--muted); display: block; }
+
+/* Drop overlay y toasts */
+.drop {
+  position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(4px);
+}
+.drop.show { display: flex; }
+.drop div { border: 2px dashed var(--accent); border-radius: 18px; padding: 50px 70px; text-align: center; font-size: 16px; }
+.drop svg { width: 40px; height: 40px; color: var(--accent); display: block; margin: 0 auto 12px; }
+.toasts { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: grid; gap: 8px; }
+.toast {
+  padding: 10px 14px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); box-shadow: 0 8px 24px rgb(0 0 0 / .35); font-size: 13px; max-width: 360px;
+  animation: in .2s ease-out;
+}
+.toast.err { border-left-color: var(--danger); }
+.toast.ok { border-left-color: var(--ok); }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 640px) {
+  .bar { padding: 12px 16px; }
+  .filters, main, .now { padding-left: 16px; padding-right: 16px; }
+  .search { flex: 1 1 100%; order: 3; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .apply { opacity: 1; transform: translate(-50%, 0); }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/><path d="m13 14 2 2-2 2m-4-2h6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <div class="brand"><h1>Fondos</h1><span class="count" id="count"></span></div>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar…  (/)" autocomplete="off"></label>
+    <button class="btn primary" id="upload-btn"><svg><use href="#i-upload"/></svg>Subir</button>
+    <input type="file" id="file-input" multiple hidden accept="image/*,video/*,.mkv,.webm,.avif">
+  </div>
+  <div class="now" id="now" hidden></div>
+</header>
+
+<div class="filters">
+  <div class="chips" id="theme-chips"></div>
+  <div class="seg" id="variant-seg">
+    <button data-v="all">Todas</button><button data-v="Dark">Dark</button><button data-v="Light">Light</button>
+  </div>
+  <div class="seg" id="kind-seg">
+    <button data-k="all">Todo</button><button data-k="static">Imágenes</button><button data-k="motion">En movimiento</button>
+  </div>
+</div>
+<div id="banner"></div>
+
+<main id="main"></main>
+
+<!-- Subir -->
+<dialog id="dlg-upload">
+  <form method="dialog">
+    <div class="dlg-head">Subir fondos</div>
+    <div class="dlg-body">
+      <div class="files" id="up-files"></div>
+      <label class="field">Tema
+        <select id="up-theme"></select>
+      </label>
+      <label class="field" id="up-new-wrap" hidden>Nombre del tema nuevo
+        <input id="up-new" placeholder="p. ej. Tokyo-Night" maxlength="48">
+      </label>
+      <div class="radios" id="up-variant">
+        <label><input type="radio" name="up-variant" value="Dark" checked>Dark</label>
+        <label><input type="radio" name="up-variant" value="Light">Light</label>
+      </div>
+      <p class="hint">El tema y la variante deciden los colores de GTK, iconos y wallust al aplicar el fondo.</p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" value="cancel" id="up-cancel">Cancelar</button>
+      <button class="btn primary" id="up-go" value="default">Subir</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Mover -->
+<dialog id="dlg-move">
+  <form method="dialog">
+    <div class="dlg-head">Mover fondo</div>
+    <div class="dlg-body">
+      <p class="hint" id="mv-name"></p>
+      <label class="field">Tema <select id="mv-theme"></select></label>
+      <label class="field" id="mv-new-wrap" hidden>Nombre del tema nuevo <input id="mv-new" maxlength="48"></label>
+      <div class="radios">
+        <label><input type="radio" name="mv-variant" value="Dark">Dark</label>
+        <label><input type="radio" name="mv-variant" value="Light">Light</label>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" value="cancel">Cancelar</button>
+      <button class="btn primary" value="ok">Mover</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Renombrar -->
+<dialog id="dlg-rename">
+  <form method="dialog">
+    <div class="dlg-head">Renombrar</div>
+    <div class="dlg-body">
+      <label class="field">Nombre (sin extensión) <input id="rn-name" maxlength="120" required></label>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" value="cancel" formnovalidate>Cancelar</button>
+      <button class="btn primary" value="ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Borrar -->
+<dialog id="dlg-delete">
+  <form method="dialog">
+    <div class="dlg-head">¿Borrar este fondo?</div>
+    <div class="dlg-body"><p class="hint" id="del-name"></p><p class="hint">Se mueve a la papelera, así que puedes recuperarlo.</p></div>
+    <div class="dlg-foot">
+      <button class="btn" value="cancel">Cancelar</button>
+      <button class="btn danger" value="ok">Mover a la papelera</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Vista previa -->
+<dialog id="dlg-preview" class="preview">
+  <div class="media" id="pv-media"></div>
+  <div class="pv-bar">
+    <div class="pv-name" id="pv-name"></div>
+    <button class="btn" id="pv-close">Cerrar</button>
+    <button class="btn primary" id="pv-apply"><svg><use href="#i-check"/></svg>Aplicar</button>
+  </div>
+</dialog>
+
+<div class="drop" id="drop"><div><svg><use href="#i-upload"/></svg>Suelta los archivos para subirlos</div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const enc = encodeURIComponent;
+const NEW = "\u0000new";
+const MEDIA_RE = /\.(jpe?g|png|webp|bmp|tiff|avif|gif|mp4|webm|mkv|mov|m4v|avi)$/i;
+
+const state = { items: [], themes: [], current: null, mpvpaper: true,
+  f: { theme: "all", variant: "all", kind: "all", q: "" } };
+try { Object.assign(state.f, JSON.parse(localStorage.getItem("wallpanel-filters") || "{}"), { q: "" }); } catch {}
+const saveFilters = () => { try { localStorage.setItem("wallpanel-filters", JSON.stringify(state.f)); } catch {} };
+
+/* ---------- API ---------- */
+async function api(path, body) {
+  const opts = { method: body ? "POST" : "GET", headers: { "X-Wallpanel": "1" } };
+  if (body) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  const r = await fetch(path, opts);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `${r.status} ${r.statusText}`);
+  return j;
+}
+
+function toast(msg, type = "") {
+  const t = document.createElement("div");
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  $("#toasts").append(t);
+  setTimeout(() => t.remove(), type === "err" ? 7000 : 3500);
+}
+
+const fmtSize = n => n > 1e9 ? (n / 1e9).toFixed(1) + " GB" : n > 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1e3)) + " KB";
+const stem = name => name.replace(/\.[^.]+$/, "");
+const byPath = p => state.items.find(i => i.path === p);
+
+/* ---------- Carga ---------- */
+async function loadColors() {
+  try {
+    const c = await api("/api/colors");
+    const map = { "--bg": c.background, "--fg": c.foreground, "--accent": c.color4, "--danger": c.color1, "--ok": c.color2, "--warn": c.color3 };
+    for (const [k, v] of Object.entries(map)) if (v) document.documentElement.style.setProperty(k, v);
+  } catch {}
+}
+
+async function refresh() {
+  try {
+    Object.assign(state, await api("/api/list"));
+    if (state.f.theme !== "all" && !state.themes.includes(state.f.theme)) state.f.theme = "all";
+    render();
+  } catch (e) { toast("No se pudo cargar la lista: " + e.message, "err"); }
+}
+
+/* ---------- Render ---------- */
+function filtered() {
+  const { theme, variant, kind, q } = state.f;
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return state.items.filter(i =>
+    (theme === "all" || i.theme === theme) &&
+    (variant === "all" || i.variant === variant) &&
+    (kind === "all" || (kind === "motion") === (i.kind !== "image")) &&
+    words.every(w => i.path.toLowerCase().includes(w)));
+}
+
+function renderFilters() {
+  const counts = {};
+  for (const i of state.items) counts[i.theme] = (counts[i.theme] || 0) + 1;
+  const chip = (val, label, n) =>
+    `<button class="chip" data-t="${esc(val)}" aria-pressed="${state.f.theme === val}">${esc(label)}<small>${n}</small></button>`;
+  $("#theme-chips").innerHTML = chip("all", "Todos", state.items.length) +
+    state.themes.map(t => chip(t, t, counts[t] || 0)).join("");
+  for (const b of $("#variant-seg").children) b.setAttribute("aria-pressed", b.dataset.v === state.f.variant);
+  for (const b of $("#kind-seg").children) b.setAttribute("aria-pressed", b.dataset.k === state.f.kind);
+}
+
+function card(i) {
+  const isCur = i.path === state.current;
+  const badge = i.kind === "video" ? `<span class="badge"><svg><use href="#i-play"/></svg>VIDEO</span>`
+              : i.kind === "gif" ? `<span class="badge"><svg><use href="#i-play"/></svg>GIF</span>` : "";
+  return `<article class="card${isCur ? " current" : ""}" data-path="${esc(i.path)}">
+    <div class="thumb" data-act="preview">
+      <img loading="lazy" decoding="async" alt="" src="/thumb?p=${enc(i.path)}&v=${i.mtime}" onload="this.classList.add('loaded')">
+      ${isCur ? `<span class="tag-now">● ACTUAL</span>` : ""}${badge}
+      <button class="btn primary apply" data-act="apply"><svg><use href="#i-check"/></svg>Aplicar</button>
+    </div>
+    <div class="meta">
+      <span class="name" title="${esc(i.path)}">${esc(stem(i.name))}</span>
+      <span class="size">${fmtSize(i.size)}</span>
+      <button class="icon-btn" data-act="rename" title="Renombrar"><svg><use href="#i-edit"/></svg></button>
+      <button class="icon-btn" data-act="move" title="Mover a otro tema"><svg><use href="#i-move"/></svg></button>
+      <button class="icon-btn danger" data-act="delete" title="Borrar"><svg><use href="#i-trash"/></svg></button>
+    </div>
+  </article>`;
+}
+
+function render() {
+  renderFilters();
+  const list = filtered();
+  $("#count").textContent = list.length === state.items.length
+    ? `${state.items.length} fondos` : `${list.length} de ${state.items.length}`;
+
+  const hasVideo = state.items.some(i => i.kind === "video");
+  $("#banner").innerHTML = !state.mpvpaper && hasVideo
+    ? `<div class="banner">Tienes fondos de video, pero falta <b>mpvpaper</b> para reproducirlos. Instálalo con <code>yay -S mpvpaper</code>.</div>` : "";
+
+  const cur = byPath(state.current);
+  const now = $("#now");
+  now.hidden = !cur;
+  if (cur) now.innerHTML = `<img src="/thumb?p=${enc(cur.path)}&v=${cur.mtime}" alt="">Fondo actual: <b>${esc(stem(cur.name))}</b> · ${esc(cur.theme)} / ${esc(cur.variant)}`;
+
+  if (!list.length) {
+    $("#main").innerHTML = `<div class="empty"><svg><use href="#i-image"/></svg><p>${state.items.length ? "Nada coincide con los filtros." : "Aún no hay fondos. Arrastra archivos aquí para subirlos."}</p></div>`;
+    return;
+  }
+  const groups = new Map();
+  for (const i of list) {
+    const k = `${i.theme}\u0000${i.variant}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(i);
+  }
+  $("#main").innerHTML = [...groups].map(([k, arr]) => {
+    const [t, v] = k.split("\u0000");
+    return `<div class="group-title"><b>${esc(t || "Sin tema")}</b><span>${esc(v)} · ${arr.length}</span></div>
+            <div class="grid">${arr.map(card).join("")}</div>`;
+  }).join("");
+}
+
+/* ---------- Filtros ---------- */
+$("#theme-chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  state.f.theme = b.dataset.t; saveFilters(); render();
+});
+$("#variant-seg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.f.variant = b.dataset.v; saveFilters(); render();
+});
+$("#kind-seg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.f.kind = b.dataset.k; saveFilters(); render();
+});
+let qTimer;
+$("#q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.f.q = e.target.value; render(); }, 120); });
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !e.target.closest("input, select, dialog")) { e.preventDefault(); $("#q").focus(); }
+});
+
+/* ---------- Acciones de tarjetas ---------- */
+async function applyWallpaper(path) {
+  const i = byPath(path);
+  try {
+    await api("/api/apply", { path });
+    toast(`Aplicando ${stem(i?.name || path)}…`, "ok");
+    state.current = path; render();
+    setTimeout(async () => { await loadColors(); refresh(); }, 3500);  // tras theme-sync
+  } catch (e) { toast(e.message, "err"); }
+}
+
+$("#main").addEventListener("click", e => {
+  const actEl = e.target.closest("[data-act]"); if (!actEl) return;
+  const path = actEl.closest(".card").dataset.path;
+  const act = actEl.dataset.act;
+  if (act === "apply") { e.stopPropagation(); applyWallpaper(path); }
+  else if (act === "preview") openPreview(path);
+  else if (act === "rename") openRename(path);
+  else if (act === "move") openMove(path);
+  else if (act === "delete") openDelete(path);
+});
+
+// Vista previa en movimiento al pasar el mouse
+$("#main").addEventListener("mouseover", e => {
+  const th = e.target.closest(".thumb"); if (!th || th.dataset.live) return;
+  const i = byPath(th.closest(".card").dataset.path); if (!i || i.kind === "image") return;
+  th.dataset.live = "1";
+  const el = i.kind === "video" ? Object.assign(document.createElement("video"), { muted: true, loop: true, autoplay: true, playsInline: true })
+                                : document.createElement("img");
+  el.src = `/file?p=${enc(i.path)}`;
+  el.className = "live";
+  th.insertBefore(el, th.querySelector(".tag-now, .badge, .apply"));
+  const leave = () => { el.removeAttribute("src"); el.remove(); delete th.dataset.live; th.removeEventListener("mouseleave", leave); };
+  th.addEventListener("mouseleave", leave);
+});
+
+/* ---------- Diálogos ---------- */
+function fillThemes(select, selected) {
+  select.innerHTML = state.themes.map(t => `<option ${t === selected ? "selected" : ""}>${esc(t)}</option>`).join("") +
+    `<option value="${NEW}">＋ Nuevo tema…</option>`;
+  if (!state.themes.length) select.value = NEW;
+}
+function bindNewTheme(select, wrap, input) {
+  const sync = () => { wrap.hidden = select.value !== NEW; if (!wrap.hidden) input.focus(); };
+  select.onchange = sync; sync();
+}
+const chosenTheme = (select, input) => select.value === NEW ? input.value.trim() : select.value;
+const onClose = dlg => new Promise(res => dlg.addEventListener("close", () => res(dlg.returnValue), { once: true }));
+
+let previewPath = null;
+function openPreview(path) {
+  const i = byPath(path); if (!i) return;
+  previewPath = path;
+  const src = `/file?p=${enc(path)}`;
+  $("#pv-media").innerHTML = i.kind === "video"
+    ? `<video src="${src}" autoplay loop muted controls playsinline></video>` : `<img src="${src}" alt="">`;
+  $("#pv-name").innerHTML = `${esc(stem(i.name))}<small>${esc(i.theme)} / ${esc(i.variant)} · ${fmtSize(i.size)}</small>`;
+  const d = $("#dlg-preview"); d.showModal();
+  d.addEventListener("close", () => { $("#pv-media").innerHTML = ""; }, { once: true });
+}
+$("#pv-close").onclick = () => $("#dlg-preview").close();
+$("#pv-apply").onclick = () => { $("#dlg-preview").close(); applyWallpaper(previewPath); };
+$("#dlg-preview").addEventListener("click", e => { if (e.target.id === "dlg-preview") e.target.close(); });
+
+async function openRename(path) {
+  const i = byPath(path); const d = $("#dlg-rename");
+  $("#rn-name").value = stem(i.name);
+  d.returnValue = ""; d.showModal(); $("#rn-name").select();
+  if (await onClose(d) !== "ok") return;
+  const name = $("#rn-name").value.trim(); if (!name || name === stem(i.name)) return;
+  try { await api("/api/rename", { path, name }); toast("Renombrado", "ok"); refresh(); }
+  catch (e) { toast(e.message, "err"); }
+}
+
+async function openMove(path) {
+  const i = byPath(path); const d = $("#dlg-move");
+  $("#mv-name").textContent = i.path;
+  fillThemes($("#mv-theme"), i.theme);
+  bindNewTheme($("#mv-theme"), $("#mv-new-wrap"), $("#mv-new"));
+  $("#mv-new").value = "";
+  d.querySelector(`input[name=mv-variant][value=${i.variant === "Light" ? "Light" : "Dark"}]`).checked = true;
+  d.returnValue = ""; d.showModal();
+  if (await onClose(d) !== "ok") return;
+  const theme = chosenTheme($("#mv-theme"), $("#mv-new"));
+  const variant = d.querySelector("input[name=mv-variant]:checked").value;
+  try { await api("/api/move", { path, theme, variant }); toast(`Movido a ${theme} / ${variant}`, "ok"); refresh(); }
+  catch (e) { toast(e.message, "err"); }
+}
+
+async function openDelete(path) {
+  const d = $("#dlg-delete");
+  $("#del-name").textContent = path;
+  d.returnValue = ""; d.showModal();
+  if (await onClose(d) !== "ok") return;
+  try {
+    await api("/api/delete", { path });
+    toast(path === state.current ? "Movido a la papelera (sigue puesto hasta que cambies de fondo)" : "Movido a la papelera", "ok");
+    refresh();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+/* ---------- Subidas ---------- */
+let pending = [];
+function openUpload(files) {
+  const ok = [...files].filter(f => MEDIA_RE.test(f.name));
+  const skipped = files.length - ok.length;
+  if (skipped) toast(`${skipped} archivo(s) ignorado(s): formato no soportado`, "err");
+  if (!ok.length) return;
+  pending = ok.map(f => ({ file: f }));
+  $("#up-files").innerHTML = pending.map((p, n) =>
+    `<div class="file" id="uf-${n}"><span class="fname">${esc(p.file.name)}</span><span class="fstat">${fmtSize(p.file.size)}</span><div class="prog"><i></i></div></div>`).join("");
+  const cur = byPath(state.current);
+  const defTheme = state.f.theme !== "all" ? state.f.theme : cur?.theme || state.themes[0];
+  fillThemes($("#up-theme"), defTheme);
+  bindNewTheme($("#up-theme"), $("#up-new-wrap"), $("#up-new"));
+  $("#up-new").value = "";
+  const defVar = state.f.variant !== "all" ? state.f.variant : cur?.variant || "Dark";
+  document.querySelector(`input[name=up-variant][value=${defVar === "Light" ? "Light" : "Dark"}]`).checked = true;
+  $("#up-go").disabled = false; $("#up-go").textContent = `Subir ${ok.length} archivo${ok.length > 1 ? "s" : ""}`;
+  $("#up-cancel").disabled = false; $("#up-cancel").textContent = "Cancelar";
+  $("#dlg-upload").showModal();
+}
+
+function uploadOne(file, theme, variant, row) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open("PUT", `/api/upload?theme=${enc(theme)}&variant=${enc(variant)}&name=${enc(file.name)}`);
+    x.setRequestHeader("X-Wallpanel", "1");
+    x.setRequestHeader("Content-Type", "application/octet-stream");
+    x.upload.onprogress = e => { if (e.lengthComputable) row.querySelector(".prog i").style.width = (e.loaded / e.total * 100) + "%"; };
+    x.onload = () => {
+      let j = {}; try { j = JSON.parse(x.responseText); } catch {}
+      x.status < 300 ? resolve(j) : reject(new Error(j.error || `Error ${x.status}`));
+    };
+    x.onerror = () => reject(new Error("Se perdió la conexión con el panel"));
+    x.send(file);
+  });
+}
+
+$("#dlg-upload").querySelector("form").addEventListener("submit", async e => {
+  if (e.submitter?.value === "cancel") return;
+  e.preventDefault();
+  const theme = chosenTheme($("#up-theme"), $("#up-new"));
+  if (!theme) { toast("Escribe el nombre del tema nuevo", "err"); $("#up-new").focus(); return; }
+  const variant = document.querySelector("input[name=up-variant]:checked").value;
+  $("#up-go").disabled = true; $("#up-cancel").disabled = true;
+  let okN = 0;
+  for (const [n, p] of pending.entries()) {
+    const row = $(`#uf-${n}`);
+    row.querySelector(".fstat").textContent = "subiendo…";
+    try { await uploadOne(p.file, theme, variant, row); row.classList.add("done"); row.querySelector(".fstat").textContent = "listo"; okN++; }
+    catch (err) { row.classList.add("fail"); row.querySelector(".fstat").textContent = err.message; }
+  }
+  await refresh();
+  if (okN === pending.length) { $("#dlg-upload").close(); toast(`${okN} fondo(s) subido(s) a ${theme} / ${variant}`, "ok"); }
+  else { $("#up-cancel").disabled = false; $("#up-cancel").textContent = "Cerrar"; toast(`${pending.length - okN} archivo(s) fallaron`, "err"); }
+});
+
+$("#upload-btn").onclick = () => $("#file-input").click();
+$("#file-input").onchange = e => { openUpload(e.target.files); e.target.value = ""; };
+
+let dragDepth = 0;
+const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
+addEventListener("dragenter", e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; $("#drop").classList.add("show"); });
+addEventListener("dragover", e => { if (hasFiles(e)) e.preventDefault(); });
+addEventListener("dragleave", e => { if (!hasFiles(e)) return; if (--dragDepth <= 0) { dragDepth = 0; $("#drop").classList.remove("show"); } });
+addEventListener("drop", e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); dragDepth = 0; $("#drop").classList.remove("show");
+  if (!$("#dlg-upload").open) openUpload(e.dataTransfer.files);
+});
+
+/* ---------- Inicio ---------- */
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+loadColors();
+refresh();
+</script>
+</body>
+</html>

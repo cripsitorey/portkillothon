@@ -1,0 +1,90 @@
+# portkillothon
+
+Réplica de mi entorno de Arch (niri + GNOME de respaldo) con todo el kit para un
+CTF **Attack-Defense**, en una máquina nueva. Dotfiles + listas de paquetes +
+instalador idempotente.
+
+## Flujo completo en la máquina nueva
+
+1. **Instalar Arch** con `archinstall` → ver [`system/archinstall.md`](system/archinstall.md).
+2. Primer arranque, iniciar sesión en la TTY e instalar git:
+   ```sh
+   sudo pacman -Syu git
+   git clone https://github.com/USUARIO/portkillothon ~/portkillothon
+   cd ~/portkillothon
+   ./install.sh
+   ```
+3. Pasar los secretos y assets desde la USB:
+   ```sh
+   ./usb/unpack-usb.sh /run/media/.../portkillothon-secretos-*.zip
+   ```
+4. **Reiniciar** y en GDM elegir la sesión **Niri**.
+5. (Opcional) Montar el kit de equipo A/D: `./install.sh ctf`.
+
+> El repo queda en `~/portkillothon` y los dotfiles se enlazan **desde ahí**
+> (symlinks). No muevas ni borres la carpeta.
+
+## Qué hace `install.sh`
+
+Se puede correr por pasos: `./install.sh --list`, o p.ej. `./install.sh packages ctf`.
+
+| Paso | Qué hace |
+|------|----------|
+| `preflight` | Comprueba Arch/red/no-root y hace `pacman -Syu`. |
+| `pacman_conf` | Color, descargas paralelas, habilita **multilib**. |
+| `repos` | Añade **Chaotic-AUR** (binarios) y **BlackArch** (herramientas). |
+| `aur_helper` | Instala **yay**. |
+| `packages` | Instala todo lo de `packages/*.txt` (repo → pacman, AUR → yay). |
+| `dotfiles` | Enlaza los dotfiles, respaldando lo que hubiera. |
+| `keyring` | **Arregla el llavero** (ver abajo). |
+| `services` | Habilita gdm, NetworkManager, docker, tlp…, grupos, zram. |
+| `theming` | Tema Colloid-Dark-Nord, iconos, fuentes, wallpapers. |
+| `shell` | fish por defecto + plugins de neovim. |
+| `extras` | Navegador por defecto y comprobaciones de secretos. |
+| `ctf` | Monta `~/ctf` con tulip, farm, proxy y plantillas. |
+
+Lo que no se pueda instalar queda anotado en `~/portkillothon-fallidos.txt`.
+
+## El problema del llavero (gnome-keyring)
+
+El síntoma que tenía: al cambiar entre niri y GNOME se cerraban las sesiones del
+navegador y había que desbloquear el llavero a mano. El paso `keyring` replica la
+solución que ya funciona:
+
+- **PAM** (`login` y `gdm-password`) desbloquean el llavero *login* con tu
+  contraseña de usuario al iniciar sesión.
+- Los navegadores Chromium/Electron se fuerzan a `--password-store=gnome-libsecret`
+  (archivos `*-flags.conf`), así usan **el mismo** almacén en niri y en GNOME y no
+  se invalidan las cookies al cambiar.
+- niri arranca `gnome-keyring-daemon` y exporta el entorno a D-Bus/systemd.
+
+**Clave:** inicia sesión siempre desde **GDM** y usa la **misma contraseña** de
+usuario que la máquina principal (o cámbiala con `seahorse`), para que el llavero
+restaurado se abra solo.
+
+## Secretos — nunca van a git
+
+Las llaves (`~/.ssh`, `~/.gnupg`, `.git-credentials`, el llavero, tokens…) y los
+assets pesados (temas, iconos, fuentes, wallpapers) se pasan por USB cifrados:
+
+```sh
+# máquina principal
+./usb/pack-usb.sh /run/media/.../MI_USB
+# máquina nueva (tras install.sh)
+./usb/unpack-usb.sh /run/media/.../portkillothon-secretos-*.zip
+```
+
+## Estructura
+
+```
+install.sh              instalador por pasos
+packages/*.txt          listas (base, desktop, gnome, apps, ctf, uv-tools)
+dotfiles/config/        ~/.config/*  (se enlazan)
+dotfiles/home/          ~/.bashrc, ~/.gitconfig, ...
+system/archinstall.md   guía de instalación de Arch
+usb/pack-usb.sh         empaqueta secretos+assets (principal)
+usb/unpack-usb.sh       los restaura (nueva)
+ctf/setup-ad.sh         monta ~/ctf (tulip, farm, proxy, peass)
+ctf/templates/          plantillas de exploit/captura/backup/parcheo
+docs/herramientas.html  guía visual de todas las herramientas
+```
