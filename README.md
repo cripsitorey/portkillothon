@@ -16,7 +16,7 @@ instalador idempotente.
    ```
 3. Pasar los secretos y assets desde la USB:
    ```sh
-   ./usb/unpack-usb.sh /run/media/.../portkillothon-secretos-*.zip
+   ./usb/unpack-usb.sh /run/media/.../portkillothon-secretos-*.tar.zst.gpg
    ```
 4. **Reiniciar** y en GDM elegir la sesión **Niri**.
 5. (Opcional) Montar el kit de equipo A/D: `./install.sh ctf`.
@@ -71,7 +71,7 @@ assets pesados (temas, iconos, fuentes, wallpapers) se pasan por USB cifrados:
 # máquina principal
 ./usb/pack-usb.sh /run/media/.../MI_USB
 # máquina nueva (tras install.sh)
-./usb/unpack-usb.sh /run/media/.../portkillothon-secretos-*.zip
+./usb/unpack-usb.sh /run/media/.../portkillothon-secretos-*.tar.zst.gpg
 ```
 
 ## Estructura

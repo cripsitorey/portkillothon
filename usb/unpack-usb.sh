@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  Restaura el zip de secretos/assets en la MAQUINA NUEVA (ya configurada).
-#     ./unpack-usb.sh /ruta/portkillothon-secretos-AAAAMMDD.zip
-#  Corre DESPUES de install.sh. Pide la contrasena del zip.
+#  Restaura el paquete de secretos/assets en la MAQUINA NUEVA (ya configurada).
+#     ./unpack-usb.sh /ruta/portkillothon-secretos-AAAAMMDD.tar.zst.gpg
+#  Corre DESPUES de install.sh. Pide la contrasena que usaste al empaquetar.
 # =============================================================================
 set -euo pipefail
-ZIP="${1:?uso: $0 <archivo.zip>}"
-[[ -f "$ZIP" ]] || { echo "No existe: $ZIP" >&2; exit 1; }
+PKG="${1:?uso: $0 <archivo.tar.zst.gpg>}"
+[[ -f "$PKG" ]] || { echo "No existe: $PKG" >&2; exit 1; }
 
-echo "[+] Restaurando en $HOME (se sobrescriben los archivos que choquen)"
+echo "[+] Descifrando y restaurando en $HOME (gpg te pedira la contrasena)"
 cd "$HOME"
-unzip -o "$ZIP"
+gpg --decrypt --no-symkey-cache "$PKG" \
+  | tar -I zstd -xf - --overwrite
 
 # Permisos correctos (ssh/gnupg son estrictos o fallan en silencio)
 chmod 700 "$HOME/.ssh" "$HOME/.gnupg" 2>/dev/null || true
@@ -25,7 +26,7 @@ command -v gpg &>/dev/null && gpg --list-keys >/dev/null 2>&1 || true
 
 echo
 echo "[ok] Secretos y assets restaurados."
-echo "    - Verifica git firmado:  git -C ~/Projects/portkillothon commit --allow-empty -m test -S"
-echo "    - Verifica ssh:          ssh -T git@github.com"
-echo "    - Llavero: usa la MISMA password de usuario que tenia la maquina principal,"
+echo "    - git firmado:  git -C ~/Projects/portkillothon commit --allow-empty -m test -S"
+echo "    - ssh:          ssh -T git@github.com"
+echo "    - Llavero: usa la MISMA password de usuario que la maquina principal,"
 echo "      o cambiala con 'seahorse' para el llavero 'Inicio/Login'."

@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  Empaqueta los SECRETOS y assets pesados en un .zip cifrado para pasar por USB.
-#  Esto NUNCA se sube a GitHub. Correr en la MAQUINA PRINCIPAL.
+#  Empaqueta los SECRETOS y assets pesados en un .tar.zst cifrado (gpg AES-256)
+#  para pasar por USB. Esto NUNCA se sube a GitHub. Correr en la MAQUINA PRINCIPAL.
 #
-#     ./pack-usb.sh [/ruta/al/usb]     (por defecto: ./ junto al script)
+#     ./pack-usb.sh [/ruta/destino]     (por defecto: junto al script)
+#
+#  Usa gpg (viene en base) en modo simetrico: te pide una contrasena, no usa
+#  tus llaves. La misma contrasena la pediras al restaurar con unpack-usb.sh.
 # =============================================================================
 set -euo pipefail
 DEST="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
-OUT="$DEST/portkillothon-secretos-$(date +%Y%m%d).zip"
-TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+OUT="$DEST/portkillothon-secretos-$(date +%Y%m%d).tar.zst.gpg"
 cd "$HOME"
 
-# Lo que se mete al zip. Todo relativo a $HOME. Se ignora lo que no exista.
+# Lo que se mete al paquete. Todo relativo a $HOME. Se ignora lo que no exista.
 ITEMS=(
     .ssh
     .gnupg
@@ -40,14 +41,16 @@ present=()
 for i in "${ITEMS[@]}"; do [[ -e "$i" ]] && present+=("$i"); done
 echo "[+] Incluyendo:"; printf '    %s\n' "${present[@]}"
 
-echo "[+] Define una contrasena para el zip (la pediras al restaurar):"
-# -e cifra; AES-256 si tu unzip lo soporta
-zip -r -e -q "$TMP/bundle.zip" "${present[@]}"
-mv "$TMP/bundle.zip" "$OUT"
+mkdir -p "$DEST"
+echo "[+] Comprimiendo y cifrando (gpg te pedira una contrasena)..."
+# tar -> zstd -> gpg simetrico AES-256. --no-symkey-cache para que siempre pida.
+tar -I 'zstd -9 -T0' -cf - "${present[@]}" \
+  | gpg --symmetric --cipher-algo AES256 --no-symkey-cache -o "$OUT"
 chmod 600 "$OUT"
 
 echo
 echo "[ok] Creado: $OUT"
-echo "    - Copialo a la USB y pasalo a la otra maquina."
-echo "    - Alla corre:  usb/unpack-usb.sh $(basename "$OUT")"
+echo "    tamano: $(du -h "$OUT" | cut -f1)"
+echo "    - Pasalo a la otra maquina y corre:  usb/unpack-usb.sh <archivo.tar.zst.gpg>"
 echo "    - Borralo de la USB cuando termines (lleva tus llaves privadas)."
+sync
