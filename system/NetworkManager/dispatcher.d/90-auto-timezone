@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Zona horaria automatica: cuando NetworkManager confirma salida completa a
+# internet, consulta la zona horaria de la IP publica y la aplica si cambio.
+# Lo ejecuta NetworkManager-dispatcher como root.
+#
+# Ojo: con VPN o exit node (tailscale) la IP es la del servidor de salida,
+# asi que la zona seria la de alli.
+#
+# Instalar: /etc/NetworkManager/dispatcher.d/90-auto-timezone (root:root 755)
+
+ACTION=$2
+[[ $ACTION == connectivity-change && ${CONNECTIVITY_STATE:-} == FULL ]] || exit 0
+
+lookup() {
+    # HTTPS primero; ip-api.com solo sirve HTTP gratis y queda de respaldo.
+    curl -fsS --max-time 8 https://ipinfo.io/timezone 2>/dev/null \
+        || curl -fsS --max-time 8 'http://ip-api.com/line/?fields=timezone' 2>/dev/null
+}
+
+tz=$(lookup | tr -d '[:space:]')
+
+# Solo nombres validos que existan en la base de zonas del sistema.
+[[ $tz =~ ^[A-Za-z_]+(/[A-Za-z0-9_+-]+)+$ && -f /usr/share/zoneinfo/$tz ]] || {
+    logger -t auto-timezone "respuesta no valida: '$tz'"
+    exit 0
+}
+
+current=$(timedatectl show -p Timezone --value)
+if [[ $tz != "$current" ]]; then
+    timedatectl set-timezone "$tz" && logger -t auto-timezone "zona horaria: $current -> $tz"
+fi

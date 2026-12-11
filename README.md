@@ -37,7 +37,7 @@ Se puede correr por pasos: `./install.sh --list`, o p.ej. `./install.sh packages
 | `packages` | Instala todo lo de `packages/*.txt` (repo → pacman, AUR → yay). |
 | `dotfiles` | Enlaza los dotfiles, respaldando lo que hubiera. |
 | `keyring` | **Arregla el llavero** (ver abajo). |
-| `services` | Habilita gdm, NetworkManager, docker, tlp…, grupos, zram. |
+| `services` | Habilita gdm, NetworkManager, docker, tlp…, grupos, zram, portal cautivo y zona horaria automática. |
 | `theming` | Tema Colloid-Dark-Nord, iconos, fuentes, wallpapers. |
 | `shell` | fish por defecto + plugins de neovim. |
 | `extras` | Navegador por defecto y comprobaciones de secretos. |
@@ -62,6 +62,25 @@ solución que ya funciona:
 usuario que la máquina principal (o cámbiala con `seahorse`), para que el llavero
 restaurado se abra solo.
 
+## Red: portal cautivo y zona horaria automática
+
+- **Portal cautivo** (wifis de hoteles, aeropuertos…): el servicio de usuario
+  `captive-portal.service` vigila NetworkManager y, cuando la red pide iniciar
+  sesión, avisa y abre la página de login en una ventana de Chromium con un
+  perfil temporal (sin DNS seguro, solo-HTTPS ni bloqueadores que rompan la
+  redirección). A mano: `~/.config/scripts/captive-portal.sh open`.
+- **Zona horaria automática**: `/etc/NetworkManager/dispatcher.d/90-auto-timezone`
+  consulta la zona de la IP pública (`ipinfo.io`, respaldo `ip-api.com`) cada vez
+  que hay internet completo y la aplica con `timedatectl` si cambió. Con VPN o
+  exit node de Tailscale pondrá la zona del servidor de salida. Los cambios
+  quedan en `journalctl -t auto-timezone`.
+
+## Ajustes del escritorio
+
+- **Batería en waybar**: el icono cambia de color según el nivel mientras
+  descarga: amarillo 31–60 %, naranja 11–30 %, rojo parpadeante ≤10 %
+  (verde cargando, azul enchufado).
+
 ## Secretos — nunca van a git
 
 Las llaves (`~/.ssh`, `~/.gnupg`, `.git-credentials`, el llavero, tokens…) y los
@@ -82,9 +101,22 @@ packages/*.txt          listas (base, desktop, gnome, apps, ctf, uv-tools)
 dotfiles/config/        ~/.config/*  (se enlazan)
 dotfiles/home/          ~/.bashrc, ~/.gitconfig, ...
 system/archinstall.md   guía de instalación de Arch
+system/NetworkManager/  dispatcher de zona horaria automática (va a /etc)
 usb/pack-usb.sh         empaqueta secretos+assets (principal)
 usb/unpack-usb.sh       los restaura (nueva)
 ctf/setup-ad.sh         monta ~/ctf (tulip, farm, proxy, peass)
 ctf/templates/          plantillas de exploit/captura/backup/parcheo
 docs/herramientas.html  guía visual de todas las herramientas
 ```
+
+## Regla: cada cambio va al instalador y a este README
+
+Siempre que se añada o edite algo del entorno (un dotfile, script, servicio,
+paquete o archivo de sistema), en el **mismo commit**:
+
+1. **`install.sh`**: que una máquina nueva quede igual sin pasos a mano
+   (enlazar, copiar a `/etc`, habilitar servicios, instalar paquetes…).
+2. **`README.md`**: qué hace, dónde está y cómo usarlo o desactivarlo
+   (tabla de pasos, la sección que corresponda y la *Estructura*).
+
+Un cambio que solo existe en esta máquina no está terminado.

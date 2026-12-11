@@ -9,6 +9,9 @@
 #
 #  Es idempotente: si algo falla a la mitad, vuelve a correrlo.
 #  NO lo corras como root: usa sudo internamente.
+#
+#  REGLA: todo cambio del entorno (dotfile, script, servicio, paquete, archivo
+#  de /etc) se refleja aqui Y en README.md en el mismo commit.
 # =============================================================================
 set -uo pipefail
 
@@ -253,6 +256,10 @@ services() {
     sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket >>"$LOG" 2>&1
     # power-profiles-daemon choca con tlp
     systemctl is-enabled power-profiles-daemon &>/dev/null && sudo systemctl disable --now power-profiles-daemon >>"$LOG" 2>&1
+    # zona horaria automatica segun la IP al conectarse (viajes)
+    sudo install -Dm755 -o root -g root "$REPO/system/NetworkManager/dispatcher.d/90-auto-timezone" \
+        /etc/NetworkManager/dispatcher.d/90-auto-timezone && log "zona horaria automatica instalada"
+    sudo systemctl enable NetworkManager-dispatcher >>"$LOG" 2>&1
     # NetworkManager usa iwd como backend wifi? -> dejamos wpa_supplicant (default) para evitar sorpresas
     for g in docker wireshark video input; do
         getent group "$g" &>/dev/null && sudo usermod -aG "$g" "$USER"
