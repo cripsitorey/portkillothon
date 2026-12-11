@@ -44,6 +44,8 @@ video/3gpp2=mpv.desktop
 video/dv=mpv.desktop
 video/vnd.avi=mpv.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/about=vivaldi-stable.desktop
+x-scheme-handler/unknown=vivaldi-stable.desktop
 
 [Added Associations]
 x-scheme-handler/http=vivaldi-stable.desktop;
