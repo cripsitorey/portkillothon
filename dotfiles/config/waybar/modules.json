@@ -200,6 +200,8 @@
 "battery": {
   "interval": 5,
   "states": {
+    "medium": 60,
+    "warning": 30,
     "critical": 10
   },
   "format": "{icon}",

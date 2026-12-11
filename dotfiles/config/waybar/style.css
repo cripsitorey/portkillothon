@@ -99,8 +99,20 @@ window#waybar {
 #battery.charging {
   color: @color2;
 }
-#battery.critical {
+#battery.medium:not(.charging):not(.plugged) {
   color: @color3;
+}
+#battery.warning:not(.charging):not(.plugged) {
+  color: mix(@color3, @color1, 0.5);
+}
+#battery.critical:not(.charging):not(.plugged) {
+  color: @color1;
+  animation: battery-blink 1s steps(2) infinite;
+}
+@keyframes battery-blink {
+  to {
+    opacity: 0.4;
+  }
 }
 
 tooltip {
