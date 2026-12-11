@@ -1,0 +1,12 @@
+[Unit]
+Description=Abrir el login de portales cautivos (wifi publicas)
+PartOf=graphical-session.target
+After=graphical-session.target NetworkManager.service
+
+[Service]
+ExecStart=%h/.config/scripts/captive-portal.sh watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

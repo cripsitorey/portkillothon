@@ -268,6 +268,7 @@ services() {
     mkdir -p "$HOME/.config/systemd/user/default.target.wants" "$HOME/.config/systemd/user/graphical-session.target.wants"
     ln -sf "$HOME/.config/systemd/user/low-battery-notify.service" "$HOME/.config/systemd/user/default.target.wants/"
     ln -sf "$HOME/.config/systemd/user/wallpaper-panel.service" "$HOME/.config/systemd/user/graphical-session.target.wants/"
+    ln -sf "$HOME/.config/systemd/user/captive-portal.service" "$HOME/.config/systemd/user/graphical-session.target.wants/"
     for u in pipewire.socket pipewire-pulse.socket wireplumber.service; do
         systemctl --user enable "$u" &>/dev/null || true
     done
