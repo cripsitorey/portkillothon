@@ -6,6 +6,12 @@ CACHE_INDEX="$CACHE_DIR/.index"
 
 mkdir -p "$CACHE_DIR"
 
+# Sin ImageMagick no hay miniaturas y rofi abre vacío (pantalla negra)
+if ! command -v magick >/dev/null; then
+    notify-send -u critical "Selector de fondos" "Falta ImageMagick: sudo pacman -S imagemagick"
+    exit 1
+fi
+
 # Build current wallpaper index
 current_index=$(mktemp)
 find "$WALL_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.bmp' -o -iname '*.tiff' -o -iname '*.avif' \

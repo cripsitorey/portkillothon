@@ -10,6 +10,9 @@ qt5-wayland
 qt6-wayland
 waybar
 rofi
+# miniaturas del selector de fondos (Mod+W) y del panel web (Mod+Shift+W)
+imagemagick
+ffmpeg
 mako
 libnotify
 gtklock

@@ -104,7 +104,7 @@ zsteg
 volatility3
 sleuthkit
 yara
-cyberchef
+cyberchef-web
 # ===== Explotacion =====
 metasploit
 exploitdb

@@ -7,6 +7,8 @@ puntos de SLA). Haz backup antes con `backup_services.sh`.
 - [ ] `backup_services.sh` de `/root /home /opt /srv`.
 - [ ] Cambiar credenciales por defecto (root, DB, paneles).
 - [ ] `capture.sh` corriendo para grabar el trafico desde el inicio.
+- [ ] En la laptop: `pcap-sync.sh root@VULNBOX` y `cd ~/ctf/tools/tulip && docker compose up -d`
+      (antes, en `tulip/.env`: `TICK_START`, `TICK_LENGTH`, `FLAG_REGEX`). Tulip en http://localhost:3000.
 - [ ] Inventario: `ss -tlnp` — qué servicios y en qué puertos.
 
 ## Parcheo
